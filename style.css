@@ -1,0 +1,303 @@
+/* Reset e Variáveis Globais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Tema Padrão (Claro) */
+:root {
+  --primary: #ff8da1;
+  --primary-hover: #e06b81;
+  --bg-color: #fde8ed;
+  --bg-dots: #6e473b;
+  --card-bg: #ffffff;
+  --card-border: #ffe3ec;
+  --text-main: #333333;
+  --price-color: #d94b68;
+  --footer-bg: #261c20;
+}
+
+/* Tema Escuro */
+body.dark-theme {
+  --primary: #d94b68;
+  --primary-hover: #ff8da1;
+  --bg-color: #1a1215;
+  --bg-dots: #3a262c;
+  --card-bg: #2d1f24;
+  --card-border: #4a323a;
+  --text-main: #fce4ec;
+  --price-color: #ff8da1;
+  --footer-bg: #120b0d;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image: radial-gradient(var(--bg-dots) 15%, transparent 16%), 
+                    radial-gradient(var(--bg-dots) 15%, transparent 16%);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Header */
+header {
+  position: relative;
+  background: linear-gradient(135deg, #ffb6c1 0%, #ff8da1 100%);
+  color: white;
+  text-align: center;
+  padding: 3.5rem 1rem 2.5rem;
+  box-shadow: 0 4px 15px rgba(255, 141, 161, 0.3);
+  transition: background 0.4s ease;
+}
+
+body.dark-theme header {
+  background: linear-gradient(135deg, #3a2027 0%, #5c2c38 100%);
+}
+
+header h1 {
+  font-family: 'Constantia', Georgia, 'Times New Roman', serif;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+  text-transform: uppercase;
+}
+
+header p {
+  font-size: 1.15rem;
+  font-weight: 300;
+  opacity: 0.95;
+}
+
+/* Botões de Alternar Tema (Claro / Escuro) */
+.theme-toggle-container {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 100;
+}
+
+.theme-btn {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.5rem 0.9rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.theme-btn.active {
+  background-color: white;
+  color: #333;
+  border-color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+body.dark-theme .theme-btn.active {
+  background-color: #ff8da1;
+  color: white;
+  border-color: #ff8da1;
+}
+
+/* Grid & Cards */
+.container {
+  max-width: 1400px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  flex: 1;
+}
+
+.grid-produtos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.2rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, background-color 0.4s ease, border-color 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(255, 141, 161, 0.3);
+}
+
+.card-img-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  overflow: hidden;
+  background-color: #fff0f5;
+}
+
+body.dark-theme .card-img-wrapper {
+  background-color: #211619;
+}
+
+.card img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.06);
+}
+
+.card-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.card-content h3 {
+  font-size: 1.15rem;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.card-content .preco {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--price-color);
+  margin-bottom: 1.25rem;
+}
+
+.btn-comprar {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.85rem 1.2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-comprar:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-comprar:active {
+  transform: scale(0.97);
+}
+
+/* Footer */
+footer {
+  background-color: var(--footer-bg);
+  color: #fce4ec;
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+  margin-top: auto;
+  transition: background-color 0.4s ease;
+}
+
+.social-midias {
+  display: flex;
+  justify-content: center;
+  gap: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.social-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-6px) scale(1.12);
+}
+
+.social-icon.tiktok:hover {
+  background-color: #000000;
+  color: #ffffff;
+  box-shadow: -3px 3px 0px #ff0050, 3px -3px 0px #00f2fe, 0 0 15px rgba(0, 242, 254, 0.5);
+}
+
+.social-icon.instagram:hover {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: white;
+  box-shadow: 0 0 18px rgba(220, 39, 67, 0.7);
+}
+
+.social-icon.facebook:hover {
+  background-color: #1877f2;
+  color: white;
+  box-shadow: 0 0 18px rgba(24, 119, 242, 0.7);
+}
+
+.creditos {
+  font-size: 0.95rem;
+  color: #d1b8c2;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .grid-produtos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .theme-toggle-container {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+  
+  .grid-produtos {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art's da Ari - Loja de Biscuit</title>
+
+  <!-- Biblioteca Font Awesome para os ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Estilos Externos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho com Botões de Tema -->
+  <header>
+    <div class="theme-toggle-container">
+      <button id="btnLight" class="theme-btn active" title="Modo Claro" onclick="setTheme('light')">
+        <i class="fa-solid fa-sun"></i> Claro
+      </button>
+      <button id="btnDark" class="theme-btn" title="Modo Escuro" onclick="setTheme('dark')">
+        <i class="fa-solid fa-moon"></i> Escuro
+      </button>
+    </div>
+
+    <h1>Art's da Ari</h1>
+    <p>Modelagens Exclusivas e Mimos em Biscuit</p>
+  </header>
+
+  <!-- Grid de Produtos (4 por linha no desktop) -->
+  <main class="container">
+    <div class="grid-produtos" id="gridProdutos">
+      <!-- Injetado dinamicamente via JS -->
+    </div>
+  </main>
+
+  <!-- Componente VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="social-midias">
+      <a href="https://tiktok.com" target="_blank" class="social-icon tiktok" title="TikTok" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+      <a href="https://instagram.com" target="_blank" class="social-icon instagram" title="Instagram" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://facebook.com" target="_blank" class="social-icon facebook" title="Facebook" aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+    </div>
+
+    <div class="creditos">
+      desenvolvido por Thifani Dias
+    </div>
+  </footer>
+
+  <!-- Script de Inicialização do VLibras -->
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+  <!-- Script JS Externo -->
+  <script src="script.js"></script>
+</body>
+</html>
