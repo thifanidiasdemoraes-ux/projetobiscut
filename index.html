@@ -13,15 +13,23 @@
 </head>
 <body>
 
-  <!-- Cabeçalho com Botões de Tema -->
+  <!-- Cabeçalho com Botões de Tema e Carrinho -->
   <header>
-    <div class="theme-toggle-container">
-      <button id="btnLight" class="theme-btn active" title="Modo Claro" onclick="setTheme('light')">
-        <i class="fa-solid fa-sun"></i> Claro
+    <div class="header-top-controls">
+      <button type="button" id="btnAbrirCarrinho" class="cart-header-btn" onclick="abrirCarrinho()" aria-label="Abrir carrinho de compras">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Carrinho</span>
+        <span id="contadorCarrinho" class="cart-badge">0</span>
       </button>
-      <button id="btnDark" class="theme-btn" title="Modo Escuro" onclick="setTheme('dark')">
-        <i class="fa-solid fa-moon"></i> Escuro
-      </button>
+
+      <div class="theme-toggle-container">
+        <button id="btnLight" class="theme-btn active" title="Modo Claro" onclick="setTheme('light')">
+          <i class="fa-solid fa-sun"></i> Claro
+        </button>
+        <button id="btnDark" class="theme-btn" title="Modo Escuro" onclick="setTheme('dark')">
+          <i class="fa-solid fa-moon"></i> Escuro
+        </button>
+      </div>
     </div>
 
     <h1>Art's da Ari</h1>
@@ -34,6 +42,132 @@
       <!-- Injetado dinamicamente via JS -->
     </div>
   </main>
+
+  <!-- Painel Lateral do Carrinho -->
+  <div id="carrinhoOverlay" class="carrinho-overlay" hidden>
+    <aside id="carrinhoDrawer" class="carrinho-drawer" role="dialog" aria-label="Carrinho de compras" aria-labelledby="tituloCarrinho">
+      <div class="carrinho-header">
+        <h2 id="tituloCarrinho">
+          <i class="fa-solid fa-cart-shopping"></i> Meu Carrinho
+        </h2>
+        <button type="button" class="btn-fechar-painel" onclick="fecharCarrinho()" aria-label="Fechar carrinho">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="carrinhoItens" class="carrinho-itens">
+        <!-- Itens adicionados via JS -->
+      </div>
+
+      <div class="carrinho-footer">
+        <div class="carrinho-total-linha">
+          <span>Total:</span>
+          <strong id="carrinhoTotal">R$ 0,00</strong>
+        </div>
+
+        <button type="button" id="btnPixCarrinho" class="btn-pix-carrinho" onclick="pagarCarrinhoComPix()" disabled>
+          <i class="fa-brands fa-pix"></i> Pagar com Pix
+        </button>
+
+        <button type="button" class="btn-continuar-comprando" onclick="fecharCarrinho()">
+          <i class="fa-solid fa-arrow-left"></i> Continuar comprando
+        </button>
+
+        <button type="button" id="btnLimparCarrinho" class="btn-limpar-carrinho" onclick="limparCarrinho()" disabled>
+          Limpar carrinho
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal de Pagamento Pix (aberto a partir do carrinho) -->
+  <div id="pixModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pixModalTitle" hidden>
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="fecharModalPix()" aria-label="Fechar janela Pix">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="pix-header">
+        <i class="fa-brands fa-pix pix-logo-icon"></i>
+        <h2 id="pixModalTitle">Pagar com Pix</h2>
+      </div>
+
+      <p class="pix-produto-info">
+        Resumo do pedido: <strong id="pixResumoItens"></strong><br>
+        Total a pagar: <strong id="pixProdutoPreco" class="pix-preco-destaque"></strong>
+      </p>
+
+      <div class="pix-chave-box">
+        <span class="pix-label">Chave Pix:</span>
+        <div class="pix-chave-row">
+          <code id="pixChaveTexto">chave-pix-artsdaari@exemplo.com</code>
+          <button type="button" class="btn-copiar-pix" onclick="copiarChavePix()">
+            <i class="fa-regular fa-copy"></i> Copiar
+          </button>
+        </div>
+        <small id="pixCopiadoMsg" class="pix-copiado-feedback" aria-live="polite"></small>
+      </div>
+
+      <p class="pix-instrucoes">
+        Abra a aplicação do seu banco, escolha <strong>Pix</strong>, cole a chave acima com o valor total do carrinho e envie o comprovativo após concluir.
+      </p>
+
+      <button type="button" class="btn-confirmar-pix" onclick="confirmarPagamentoPix()">
+        <i class="fa-solid fa-check"></i> Já fiz o Pix
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal de Login do Dono -->
+  <div id="adminLoginModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" hidden>
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="fecharLoginAdmin()" aria-label="Fechar login do dono">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h2 id="adminLoginTitle" class="admin-modal-title">
+        <i class="fa-solid fa-lock"></i> Acesso do Dono
+      </h2>
+      <p class="admin-subtitle">Informe o CPF e a senha cadastrados para visualizar os pedidos.</p>
+
+      <form id="formLoginAdmin" class="admin-form" onsubmit="entrarPainelAdmin(event)">
+        <label for="adminCpf">CPF</label>
+        <input type="text" id="adminCpf" placeholder="000.000.000-00" autocomplete="username" required>
+
+        <label for="adminSenha">Senha</label>
+        <input type="password" id="adminSenha" placeholder="Digite sua senha" autocomplete="current-password" required>
+
+        <small id="adminLoginErro" class="admin-erro" aria-live="polite"></small>
+
+        <button type="submit" class="btn-comprar">
+          <i class="fa-solid fa-right-to-bracket"></i> Entrar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Pedidos do Dono -->
+  <div id="adminPedidosModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="adminPedidosTitle" hidden>
+    <div class="modal-box admin-pedidos-box">
+      <button type="button" class="modal-close" onclick="fecharPedidosAdmin()" aria-label="Fechar painel de pedidos">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h2 id="adminPedidosTitle" class="admin-modal-title">
+        <i class="fa-solid fa-box-open"></i> Pedidos Recebidos
+      </h2>
+
+      <div id="listaPedidosAdmin" class="admin-pedidos-lista">
+        <!-- Pedidos carregados via JS -->
+      </div>
+
+      <div class="admin-pedidos-acoes">
+        <button type="button" class="btn-limpar-carrinho" onclick="limparPedidosAdmin()">
+          Limpar histórico de pedidos
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Componente VLibras -->
   <div vw class="enabled">
@@ -58,7 +192,9 @@
     </div>
 
     <div class="creditos">
-      desenvolvido por Thifani Dias
+      <button type="button" class="creditos-trigger" onclick="abrirLoginAdmin()" title="Acesso restrito do dono">
+        desenvolvido por Thifani Dias
+      </button>
     </div>
   </footer>
 
