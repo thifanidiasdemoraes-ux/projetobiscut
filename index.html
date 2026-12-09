@@ -69,6 +69,10 @@
           <i class="fa-brands fa-pix"></i> Pagar com Pix
         </button>
 
+        <button type="button" id="btnWhatsappCarrinho" class="btn-whatsapp-carrinho" onclick="falarComVendedorCarrinho()" disabled>
+          <i class="fa-brands fa-whatsapp"></i> Falar com o vendedor
+        </button>
+
         <button type="button" class="btn-continuar-comprando" onclick="fecharCarrinho()">
           <i class="fa-solid fa-arrow-left"></i> Continuar comprando
         </button>
@@ -78,6 +82,24 @@
         </button>
       </div>
     </aside>
+  </div>
+
+  <!-- Modal de Escolha do Vendedor (WhatsApp) -->
+  <div id="vendedorModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="vendedorModalTitle" hidden>
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="fecharModalVendedor()" aria-label="Fechar opções de contato">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h2 id="vendedorModalTitle" class="admin-modal-title">
+        <i class="fa-brands fa-whatsapp"></i> Falar com o vendedor
+      </h2>
+      <p id="vendedorModalSubtitulo" class="admin-subtitle">Escolha um contato para iniciar a conversa no WhatsApp:</p>
+
+      <div id="listaVendedores" class="vendedor-lista">
+        <!-- Contatos carregados via JS -->
+      </div>
+    </div>
   </div>
 
   <!-- Modal de Pagamento Pix (aberto a partir do carrinho) -->
@@ -179,6 +201,12 @@
 
   <!-- Rodapé -->
   <footer>
+    <div class="footer-vendedor">
+      <button type="button" class="btn-vendedor-footer" onclick="falarComVendedorGeral()">
+        <i class="fa-brands fa-whatsapp"></i> Falar com o vendedor
+      </button>
+    </div>
+
     <div class="social-midias">
       <a href="https://tiktok.com" target="_blank" class="social-icon tiktok" title="TikTok" aria-label="TikTok">
         <i class="fa-brands fa-tiktok"></i>

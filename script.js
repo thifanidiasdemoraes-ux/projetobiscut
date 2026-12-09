@@ -4,6 +4,17 @@ const CONFIG_PIX = {
   recebedor: "Art's da Ari"
 };
 
+// Contatos dos vendedores para WhatsApp
+const CONTATOS_VENDEDORES = [
+  { nome: "Thifani", exibicao: "(11) 94909-1878", whatsapp: "5511949091878" },
+  { nome: "Isaac", exibicao: "(11) 95819-7975", whatsapp: "5511958197975" },
+  { nome: "Ariane", exibicao: "(11) 98191-3102", whatsapp: "5511981913102" },
+  { nome: "Ariane", exibicao: "(11) 96251-8376", whatsapp: "5511962518376" }
+];
+
+const NOME_LOJA = "Art's da Ari";
+let mensagemVendedorAtual = "";
+
 // Credenciais de acesso do dono
 const CREDENCIAIS_DONO = {
   cpf: "54433879878",
@@ -50,6 +61,65 @@ function formatarMoeda(valor) {
 // Mantém apenas dígitos numéricos do CPF
 function limparCpf(cpfStr) {
   return String(cpfStr || "").replace(/\D/g, "");
+}
+
+// Renderiza os botões de contato dos vendedores no modal
+function renderizarListaVendedores() {
+  const listaEl = document.getElementById("listaVendedores");
+  listaEl.innerHTML = CONTATOS_VENDEDORES.map((vendedor, idx) => `
+    <button type="button" class="btn-contato-vendedor" onclick="chamarVendedorPorIndice(${idx})">
+      <span class="vendedor-contato-info">
+        <i class="fa-brands fa-whatsapp"></i>
+        <strong>${vendedor.nome}</strong>
+      </span>
+      <span class="vendedor-fone">${vendedor.exibicao}</span>
+    </button>
+  `).join("");
+}
+
+function abrirModalVendedor(mensagem, subtitulo) {
+  mensagemVendedorAtual = mensagem;
+  document.getElementById("vendedorModalSubtitulo").textContent =
+    subtitulo || "Escolha um contato para iniciar a conversa no WhatsApp:";
+  renderizarListaVendedores();
+  document.getElementById("vendedorModal").hidden = false;
+  atualizarBloqueioRolagemModal();
+}
+
+function fecharModalVendedor() {
+  document.getElementById("vendedorModal").hidden = true;
+  atualizarBloqueioRolagemModal();
+}
+
+function chamarVendedorPorIndice(idx) {
+  const vendedor = CONTATOS_VENDEDORES[idx];
+  if (!vendedor) return;
+  const url = `https://wa.me/${vendedor.whatsapp}?text=${encodeURIComponent(mensagemVendedorAtual)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+  fecharModalVendedor();
+}
+
+// Falar com o vendedor a partir do rodapé
+function falarComVendedorGeral() {
+  abrirModalVendedor(
+    `Olá! Gostaria de falar com o vendedor da *${NOME_LOJA}* sobre as velas temáticas e encomendas em biscuit.`,
+    "Escolha com quem deseja falar no WhatsApp:"
+  );
+}
+
+// Falar com o vendedor enviando os itens do carrinho
+function falarComVendedorCarrinho() {
+  if (carrinho.length === 0) return;
+
+  const itensTexto = carrinho
+    .map(item => `• ${item.quantidade}x ${item.nome} (${formatarMoeda(item.precoUnitario * item.quantidade)})`)
+    .join("\n");
+  const totalTexto = formatarMoeda(calcularTotalCarrinho());
+
+  abrirModalVendedor(
+    `Olá! Gostaria de falar com o vendedor da *${NOME_LOJA}* sobre meu carrinho:\n\n${itensTexto}\n\n*Total:* ${totalTexto}`,
+    "Escolha com quem deseja enviar seu carrinho no WhatsApp:"
+  );
 }
 
 // Salvar e carregar carrinho no localStorage
@@ -172,6 +242,7 @@ function renderizarCarrinho() {
   const totalEl = document.getElementById("carrinhoTotal");
   const badgeEl = document.getElementById("contadorCarrinho");
   const btnPixEl = document.getElementById("btnPixCarrinho");
+  const btnWhatsappEl = document.getElementById("btnWhatsappCarrinho");
   const btnLimparEl = document.getElementById("btnLimparCarrinho");
 
   const totalItens = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
@@ -182,6 +253,7 @@ function renderizarCarrinho() {
 
   const temItens = carrinho.length > 0;
   btnPixEl.disabled = !temItens;
+  btnWhatsappEl.disabled = !temItens;
   btnLimparEl.disabled = !temItens;
 
   if (!temItens) {
@@ -228,6 +300,7 @@ function fecharCarrinho() {
 function atualizarBloqueioRolagemModal() {
   const algumModalAberto =
     !document.getElementById("pixModal").hidden ||
+    !document.getElementById("vendedorModal").hidden ||
     !document.getElementById("adminLoginModal").hidden ||
     !document.getElementById("adminPedidosModal").hidden;
   document.body.style.overflow = algumModalAberto ? "hidden" : "";
@@ -394,9 +467,16 @@ document.addEventListener("DOMContentLoaded", () => {
   carregarTemaSalvo();
 
   const carrinhoOverlay = document.getElementById("carrinhoOverlay");
+  const vendedorModal = document.getElementById("vendedorModal");
   const pixModal = document.getElementById("pixModal");
   const adminLoginModal = document.getElementById("adminLoginModal");
   const adminPedidosModal = document.getElementById("adminPedidosModal");
+
+  vendedorModal.addEventListener("click", (event) => {
+    if (event.target === vendedorModal) {
+      fecharModalVendedor();
+    }
+  });
 
   pixModal.addEventListener("click", (event) => {
     if (event.target === pixModal) {
@@ -420,6 +500,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "Escape") {
       if (!pixModal.hidden) {
         fecharModalPix();
+      } else if (!vendedorModal.hidden) {
+        fecharModalVendedor();
       } else if (!adminLoginModal.hidden) {
         fecharLoginAdmin();
       } else if (!adminPedidosModal.hidden) {
