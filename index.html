@@ -1,238 +1,187 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Art's da Ari - Loja de Biscuit</title>
-
-  <!-- Biblioteca Font Awesome para os ícones -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <!-- Estilos Externos -->
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Ano Novo 2027 • Fundação Paulistana &amp; AvançaTech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="ambient-glow" aria-hidden="true"></div>
 
-  <!-- Cabeçalho com Botões de Tema e Carrinho -->
-  <header>
-    <div class="header-top-controls">
-      <button type="button" id="btnAbrirCarrinho" class="cart-header-btn" onclick="abrirCarrinho()" aria-label="Abrir carrinho de compras">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <span>Carrinho</span>
-        <span id="contadorCarrinho" class="cart-badge">0</span>
+  <!-- ECRÃ DE ENTRADA COM ENTRADA_2.JPEG -->
+  <section id="splash-screen" class="splash-screen" aria-label="Tela de entrada">
+    <div id="splash-parallax" class="splash-bg"></div>
+    <div class="splash-scrim"></div>
+
+    <div class="splash-content">
+      <p class="splash-kicker">Celebração de Virada • 2027</p>
+      <h1 class="splash-title">Feliz Ano Novo</h1>
+      <p class="splash-subtitle">
+        Novos sonhos, boas energias, grandes conquistas e ainda mais amor em 2027.
+      </p>
+      <button id="enter-site-btn" class="btn-gold" type="button">
+        <span>Entrar na Celebração</span>
+        <span class="btn-arrow" aria-hidden="true">→</span>
       </button>
+    </div>
+  </section>
 
-      <div class="theme-toggle-container">
-        <button id="btnLight" class="theme-btn active" title="Modo Claro" onclick="setTheme('light')">
-          <i class="fa-solid fa-sun"></i> Claro
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="main-experience" class="main-experience is-hidden">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-badge">2027</span>
+        <span class="brand-text">Fundação Paulistana • AvançaTech</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="toggle-scene-btn" class="chip-btn" type="button" title="Alternar imagem de fundo">
+          Cena: <strong id="scene-label">Fundo Oficial</strong>
         </button>
-        <button id="btnDark" class="theme-btn" title="Modo Escuro" onclick="setTheme('dark')">
-          <i class="fa-solid fa-moon"></i> Escuro
+        <button id="sound-toggle-btn" class="chip-btn" type="button" aria-pressed="true" title="Ativar ou desativar som">
+          Som: <strong id="sound-label">Ligado</strong>
         </button>
       </div>
-    </div>
+    </header>
 
-    <h1>Art's da Ari</h1>
-    <p>Modelagens Exclusivas e Mimos em Biscuit</p>
-  </header>
+    <!-- HERO COM FUNDO_2.JPEG OU ENTRADA_2.JPEG -->
+    <section class="hero-section">
+      <div id="hero-bg" class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <canvas id="fireworks-canvas" class="fireworks-canvas" aria-label="Fogos de artifício interativos"></canvas>
 
-  <!-- Grid de Produtos (4 por linha no desktop) -->
-  <main class="container">
-    <div class="grid-produtos" id="gridProdutos">
-      <!-- Injetado dinamicamente via JS -->
-    </div>
+      <div class="hero-inner">
+        <div class="glass-card hero-card">
+          <span class="tag-pill">Novos Desafios • Grandes Conquistas</span>
+          <h2 class="hero-heading">Juntos por um futuro ainda melhor!</h2>
+          <p class="hero-copy">
+            Que 2027 abra caminhos de conhecimento, união, inovação e realizações. Clique ou toque em qualquer ponto do céu para lançar fogos de artifício.
+          </p>
+
+          <!-- CONTAGEM REGRESSIVA PARA 2027 -->
+          <div class="countdown-grid" aria-label="Contagem regressiva para 2027">
+            <div class="countdown-box">
+              <span id="days" class="countdown-num">00</span>
+              <span class="countdown-label">Dias</span>
+            </div>
+            <div class="countdown-box">
+              <span id="hours" class="countdown-num">00</span>
+              <span class="countdown-label">Horas</span>
+            </div>
+            <div class="countdown-box">
+              <span id="minutes" class="countdown-num">00</span>
+              <span class="countdown-label">Min</span>
+            </div>
+            <div class="countdown-box">
+              <span id="seconds" class="countdown-num">00</span>
+              <span class="countdown-label">Seg</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button id="launch-salvo-btn" class="btn-gold" type="button">
+              Lançar Salva de Fogos
+            </button>
+            <a href="#mural" class="btn-ghost">Deixar Meu Desejo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA COMPARATIVA DAS IMAGENS -->
+    <section class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Visual da Campanha</span>
+        <h3>As Imagens da Celebração</h3>
+        <p>Explore as duas artes utilizadas na experiência e aplique qualquer uma como cenário principal.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="glass-card visual-card">
+          <div class="visual-thumb-wrap">
+            <img src="fundo_2.jpeg" alt="Arte principal Feliz Ano Novo Fundação Paulistana e AvançaTech" class="visual-thumb" />
+          </div>
+          <div class="visual-body">
+            <span class="mini-label">fundo_2.jpeg</span>
+            <h4>Assinatura Institucional</h4>
+            <p>Composição dourada com fogos, faixas luminosas e identidade da Fundação Paulistana e AvançaTech.</p>
+            <button class="btn-secondary apply-bg-btn" data-bg="fundo_2.jpeg" data-name="Fundo Oficial" type="button">
+              Usar no Cenário Principal
+            </button>
+          </div>
+        </article>
+
+        <article class="glass-card visual-card">
+          <div class="visual-thumb-wrap">
+            <img src="entrada_2.jpeg" alt="Arte de entrada Feliz Ano Novo 2027 com relógio dourado e lua cheia" class="visual-thumb" />
+          </div>
+          <div class="visual-body">
+            <span class="mini-label">entrada_2.jpeg</span>
+            <h4>Virada &amp; Meia-Noite</h4>
+            <p>Cenário noturno com relógio dourado, lua cheia e mensagem de boas-vindas a 2027.</p>
+            <button class="btn-secondary apply-bg-btn" data-bg="entrada_2.jpeg" data-name="Virada 2027" type="button">
+              Usar no Cenário Principal
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MURAL INTERATIVO DE DESEJOS -->
+    <section id="mural" class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Mural Coletivo 2027</span>
+        <h3>Deixe uma Mensagem para o Novo Ano</h3>
+        <p>Compartilhe um desejo, meta ou palavra de incentivo para 2027.</p>
+      </div>
+
+      <div class="mural-layout">
+        <form id="wish-form" class="glass-card wish-form">
+          <div class="field-group">
+            <label for="wish-name">Seu nome</label>
+            <input id="wish-name" type="text" placeholder="Ex.: Mariana Silva" maxlength="40" required />
+          </div>
+
+          <div class="field-group">
+            <label for="wish-theme">Foco para 2027</label>
+            <select id="wish-theme">
+              <option value="Conhecimento">Conhecimento</option>
+              <option value="Conquistas">Conquistas</option>
+              <option value="União">União</option>
+              <option value="Inovação">Inovação</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="wish-message">Seu desejo para 2027</label>
+            <textarea
+              id="wish-message"
+              rows="3"
+              placeholder="Escreva uma mensagem inspiradora para o novo ano..."
+              maxlength="180"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-gold full-width">Publicar no Mural</button>
+        </form>
+
+        <div id="wishes-list" class="wishes-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Feliz Ano Novo 2027 • Novos desafios, grandes conquistas — juntos por um futuro ainda melhor.</p>
+    </footer>
   </main>
 
-  <!-- Painel Lateral do Carrinho -->
-  <div id="carrinhoOverlay" class="carrinho-overlay" hidden>
-    <aside id="carrinhoDrawer" class="carrinho-drawer" role="dialog" aria-label="Carrinho de compras" aria-labelledby="tituloCarrinho">
-      <div class="carrinho-header">
-        <h2 id="tituloCarrinho">
-          <i class="fa-solid fa-cart-shopping"></i> Meu Carrinho
-        </h2>
-        <button type="button" class="btn-fechar-painel" onclick="fecharCarrinho()" aria-label="Fechar carrinho">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div id="carrinhoItens" class="carrinho-itens">
-        <!-- Itens adicionados via JS -->
-      </div>
-
-      <div class="carrinho-footer">
-        <div class="carrinho-total-linha">
-          <span>Total:</span>
-          <strong id="carrinhoTotal">R$ 0,00</strong>
-        </div>
-
-        <button type="button" id="btnPixCarrinho" class="btn-pix-carrinho" onclick="pagarCarrinhoComPix()" disabled>
-          <i class="fa-brands fa-pix"></i> Pagar com Pix
-        </button>
-
-        <button type="button" id="btnWhatsappCarrinho" class="btn-whatsapp-carrinho" onclick="falarComVendedorCarrinho()" disabled>
-          <i class="fa-brands fa-whatsapp"></i> Falar com o vendedor
-        </button>
-
-        <button type="button" class="btn-continuar-comprando" onclick="fecharCarrinho()">
-          <i class="fa-solid fa-arrow-left"></i> Continuar comprando
-        </button>
-
-        <button type="button" id="btnLimparCarrinho" class="btn-limpar-carrinho" onclick="limparCarrinho()" disabled>
-          Limpar carrinho
-        </button>
-      </div>
-    </aside>
-  </div>
-
-  <!-- Modal de Escolha do Vendedor (WhatsApp) -->
-  <div id="vendedorModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="vendedorModalTitle" hidden>
-    <div class="modal-box">
-      <button type="button" class="modal-close" onclick="fecharModalVendedor()" aria-label="Fechar opções de contato">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <h2 id="vendedorModalTitle" class="admin-modal-title">
-        <i class="fa-brands fa-whatsapp"></i> Falar com o vendedor
-      </h2>
-      <p id="vendedorModalSubtitulo" class="admin-subtitle">Escolha um contato para iniciar a conversa no WhatsApp:</p>
-
-      <div id="listaVendedores" class="vendedor-lista">
-        <!-- Contatos carregados via JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal de Pagamento Pix (aberto a partir do carrinho) -->
-  <div id="pixModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pixModalTitle" hidden>
-    <div class="modal-box">
-      <button type="button" class="modal-close" onclick="fecharModalPix()" aria-label="Fechar janela Pix">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div class="pix-header">
-        <i class="fa-brands fa-pix pix-logo-icon"></i>
-        <h2 id="pixModalTitle">Pagar com Pix</h2>
-      </div>
-
-      <p class="pix-produto-info">
-        Resumo do pedido: <strong id="pixResumoItens"></strong><br>
-        Total a pagar: <strong id="pixProdutoPreco" class="pix-preco-destaque"></strong>
-      </p>
-
-      <div class="pix-chave-box">
-        <span class="pix-label">Chave Pix:</span>
-        <div class="pix-chave-row">
-          <code id="pixChaveTexto">chave-pix-artsdaari@exemplo.com</code>
-          <button type="button" class="btn-copiar-pix" onclick="copiarChavePix()">
-            <i class="fa-regular fa-copy"></i> Copiar
-          </button>
-        </div>
-        <small id="pixCopiadoMsg" class="pix-copiado-feedback" aria-live="polite"></small>
-      </div>
-
-      <p class="pix-instrucoes">
-        Abra a aplicação do seu banco, escolha <strong>Pix</strong>, cole a chave acima com o valor total do carrinho e envie o comprovativo após concluir.
-      </p>
-
-      <button type="button" class="btn-confirmar-pix" onclick="confirmarPagamentoPix()">
-        <i class="fa-solid fa-check"></i> Já fiz o Pix
-      </button>
-    </div>
-  </div>
-
-  <!-- Modal de Login do Dono -->
-  <div id="adminLoginModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" hidden>
-    <div class="modal-box">
-      <button type="button" class="modal-close" onclick="fecharLoginAdmin()" aria-label="Fechar login do dono">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <h2 id="adminLoginTitle" class="admin-modal-title">
-        <i class="fa-solid fa-lock"></i> Acesso do Dono
-      </h2>
-      <p class="admin-subtitle">Informe o CPF e a senha cadastrados para visualizar os pedidos.</p>
-
-      <form id="formLoginAdmin" class="admin-form" onsubmit="entrarPainelAdmin(event)">
-        <label for="adminCpf">CPF</label>
-        <input type="text" id="adminCpf" placeholder="000.000.000-00" autocomplete="username" required>
-
-        <label for="adminSenha">Senha</label>
-        <input type="password" id="adminSenha" placeholder="Digite sua senha" autocomplete="current-password" required>
-
-        <small id="adminLoginErro" class="admin-erro" aria-live="polite"></small>
-
-        <button type="submit" class="btn-comprar">
-          <i class="fa-solid fa-right-to-bracket"></i> Entrar
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal de Pedidos do Dono -->
-  <div id="adminPedidosModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="adminPedidosTitle" hidden>
-    <div class="modal-box admin-pedidos-box">
-      <button type="button" class="modal-close" onclick="fecharPedidosAdmin()" aria-label="Fechar painel de pedidos">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <h2 id="adminPedidosTitle" class="admin-modal-title">
-        <i class="fa-solid fa-box-open"></i> Pedidos Recebidos
-      </h2>
-
-      <div id="listaPedidosAdmin" class="admin-pedidos-lista">
-        <!-- Pedidos carregados via JS -->
-      </div>
-
-      <div class="admin-pedidos-acoes">
-        <button type="button" class="btn-limpar-carrinho" onclick="limparPedidosAdmin()">
-          Limpar histórico de pedidos
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Componente VLibras -->
-  <div vw class="enabled">
-    <div vw-access-button class="active"></div>
-    <div vw-plugin-wrapper>
-      <div class="vw-plugin-top-wrapper"></div>
-    </div>
-  </div>
-
-  <!-- Rodapé -->
-  <footer>
-    <div class="footer-vendedor">
-      <button type="button" class="btn-vendedor-footer" onclick="falarComVendedorGeral()">
-        <i class="fa-brands fa-whatsapp"></i> Falar com o vendedor
-      </button>
-    </div>
-
-    <div class="social-midias">
-      <a href="https://tiktok.com" target="_blank" class="social-icon tiktok" title="TikTok" aria-label="TikTok">
-        <i class="fa-brands fa-tiktok"></i>
-      </a>
-      <a href="https://www.instagram.com/artsdaari2024" target="_blank" class="social-icon instagram" title="Instagram" aria-label="Instagram">
-        <i class="fa-brands fa-instagram"></i>
-      </a>
-      <a href="https://facebook.com" target="_blank" class="social-icon facebook" title="Facebook" aria-label="Facebook">
-        <i class="fa-brands fa-facebook-f"></i>
-      </a>
-    </div>
-
-    <div class="creditos">
-      <button type="button" class="creditos-trigger" onclick="abrirLoginAdmin()" title="Acesso restrito do dono">
-        desenvolvido por Thifani Dias
-      </button>
-    </div>
-  </footer>
-
-  <!-- Script de Inicialização do VLibras -->
-  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-  <script>
-    new window.VLibras.Widget('https://vlibras.gov.br/app');
-  </script>
-
-  <!-- Script JS Externo -->
   <script src="script.js"></script>
 </body>
 </html>
