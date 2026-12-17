@@ -23,9 +23,9 @@ const CREDENCIAIS_DONO = {
   senha: "091523"
 };
 
-// Dados dos produtos de Biscuit (5 cards)
+// Dados dos produtos de Biscuit (primeiro card com a imagem enviada: 4_2.jpeg)
 const produtos = [
-  { id: 1, nome: "Vela Tematica", preco: "100,00", img: "1.jpg" },
+  { id: 1, nome: "Vela Tematica", preco: "100,00", img: "4_2.jpeg" },
   { id: 2, nome: "Vela Simples", preco: "130,00", img: "2.jpg" },
   { id: 3, nome: "Potes Decorativos", preco: "110,00", img: "3.jpg" },
   { id: 4, nome: "Pote de Alimento", preco: "140,00", img: "4.jpg" },
